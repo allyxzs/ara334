@@ -1,0 +1,23 @@
+#!/bin/sh
+# ARA 334 — lançador: compila o binário se necessário e o executa.
+set -e
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+BIN="$DIR/ara334-bin"
+if [ ! -x "$BIN" ]; then
+  PRECISA=1
+else
+  MAIS_NOVO=$(find "$DIR/src" -name '*.ml' -newer "$BIN" 2>/dev/null | head -1)
+  if [ -n "$MAIS_NOVO" ]; then
+    PRECISA=1
+  else
+    PRECISA=0
+  fi
+fi
+if [ "$PRECISA" = "1" ]; then
+  if ! command -v ocamlc >/dev/null 2>&1; then
+    echo "ocamlc não encontrado. Instale com: sudo apt install ocaml" >&2
+    exit 1
+  fi
+  (cd "$DIR" && make build)
+fi
+exec "$BIN" "$@"
