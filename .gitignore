@@ -1,0 +1,12 @@
+ara334-bin
+test_ara334
+ara334-gerar-svg
+*.cmi
+*.cmo
+*.cmx
+*.o
+*.cmt
+*.cmti
+*.annot
+__pycache__/
+*.pyc
