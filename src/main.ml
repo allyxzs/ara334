@@ -1,3 +1,4 @@
+(* Linguagem principal: OCaml. *)
 (* main.ml — CLI do ARA 334.
    ARA 334 — Lógica Matemática, por allyxzs.
    Uso: bin/ara334 <comando> [argumentos]
