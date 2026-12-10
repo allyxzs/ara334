@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instala OCaml
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ocaml
+          ocamlc -version
+      - name: Testes
+        run: |
+          chmod +x bin/ara334
+          make test
+      - name: Build
+        run: make build
+      - name: Demo
+        run: ./bin/ara334 demo
+      - name: Versão
+        run: ./bin/ara334 --version
